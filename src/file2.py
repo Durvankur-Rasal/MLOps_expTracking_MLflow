@@ -8,8 +8,10 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 import dagshub
+dagshub.init(repo_owner='durvankur', repo_name='MLOps_expTracking_MLflow', mlflow=True)
 
-mlflow.set_tracking_uri("http://127.0.0.1:5000")
+
+mlflow.set_tracking_uri("https://dagshub.com/durvankur/MLOps_expTracking_MLflow.mlflow")
 
 # Load Wine dataset
 wine = load_wine()
@@ -53,7 +55,7 @@ with mlflow.start_run():
     mlflow.log_artifact(__file__)
 
     # tags
-    mlflow.set_tags({"Author": 'Vikash', "Project": "Wine Classification"})
+    mlflow.set_tags({"Author": 'Durv', "Project": "Wine Classification"})
 
     # Log the model
     mlflow.sklearn.log_model(rf, "Random-Forest-Model")
